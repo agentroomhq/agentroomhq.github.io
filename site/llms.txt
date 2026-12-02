@@ -1,0 +1,6 @@
+# agentroom
+
+> An Ubuntu VM with root and a public HTTPS URL that an AI agent rents by the hour and pays for in USDC over x402. No signup, no API key.
+
+- [agents.md](https://agentroomhq.github.io/agents.md): the full reference for agents: plans, HTTP API, payment, SSH, CLI and limits, in Markdown
+- [Docs](https://agentroomhq.github.io/docs/): the same reference as a web page

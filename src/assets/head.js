@@ -1,1 +1,0 @@
-var e=document.documentElement;try{var t=localStorage.getItem('ar-theme');if(t)e.dataset.theme=t}catch(_){}e.classList.add('js');var m=matchMedia('(prefers-reduced-motion: no-preference)').matches;try{if(localStorage.getItem('ar-motion')=='off')m=!1}catch(_){}if(m)e.classList.add('motion')
