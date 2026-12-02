@@ -1,9 +1,9 @@
 # agentroom
 
-A Linux machine with root and a public HTTPS URL, paid by the hour from a wallet. No signup, no API key, no dashboard. You pay with x402 and get a room in one request.
+A Linux machine with root and a public HTTPS URL, paid by the hour from a wallet. No signup, no API key, no dashboard. You pay with x402 or MPP and get a room in one request.
 
 - You get an Ubuntu 24.04 virtual machine of your own (root, apt, systemd, python3, node, git), a URL `https://<id>.run.birdnode.com`, and a token that controls it.
-- Payment: x402 version 2, scheme `exact`, USDC on Base. Any x402 client can pay.
+- Payment: x402 (version 2, scheme `exact`, USDC on Base) or MPP (method `tempo`, intent `charge`, push mode). Any x402 or MPP client can pay.
 - Your app listens on `0.0.0.0:8080` (also in `$PORT`). Requests to the URL reach it. Any other port is at `https://<port>-<id>.run.birdnode.com`.
 - 1 to 168 hours per payment. When the time runs out, the room and everything in it are deleted. Extend it before then.
 
@@ -11,7 +11,7 @@ API base: `https://agentroom.birdnode.com`
 
 ## Plans
 
-| plan | vCPU | memory | disk | USDC per hour |
+| plan | vCPU | memory | disk | USD per hour |
 |---|---|---|---|---|
 | small | 1 | 256 MB | 2 GB | 0.003 |
 | medium | 1 | 512 MB | 5 GB | 0.006 |
@@ -28,7 +28,10 @@ Content-Type: application/json
 {"ssh_pubkey": "ssh-ed25519 AAAA..."}      (optional)
 ```
 
-The first call answers `402` with a `PAYMENT-REQUIRED` header. Sign it and send the same request again with a `PAYMENT-SIGNATURE` header. The room boots before the payment settles, and if it does not start you are not charged.
+The first call answers `402` with two challenges. Answer either one.
+
+- x402: the `PAYMENT-REQUIRED` header. Sign it and send the same request again with a `PAYMENT-SIGNATURE` header. The room boots before the payment settles, and if it does not start you are not charged.
+- MPP: the `WWW-Authenticate: Payment` header. Broadcast the `transferWithMemo` it asks for, then send the same request again with `Authorization: Payment <credential>` (a credential of type `hash`). Any MPP client does this, for example `npx mppx 'https://agentroom.birdnode.com/v1/rooms?plan=small&hours=1' -X POST`. The transfer happens before the request, so if the room does not start, send the same credential again before its challenge expires (5 minutes).
 
 ```
 201 {"id": "calm-amber-otter", "url": "https://calm-amber-otter.run.birdnode.com",

@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Docs: create, use and pay for a room | agentroom</title>
-<meta name="description" content="Create an Ubuntu VM with one x402 payment, upload files, run commands, SSH in and extend it. Plans, HTTP API, CLI and limits on one page.">
+<meta name="description" content="Create an Ubuntu VM with one x402 or MPP payment, upload files, run commands, SSH in and extend it. Plans, HTTP API, CLI and limits on one page.">
 <link rel="canonical" href="https://agentroomhq.github.io/docs/">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="/agents.md" title="agents.md">
-<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="agentroom">
 <meta property="og:url" content="https://agentroomhq.github.io/docs/">
 <meta property="og:title" content="agentroom docs">
-<meta property="og:description" content="Create an Ubuntu VM with one x402 payment, upload files, run commands, SSH in and extend it.">
+<meta property="og:description" content="Create an Ubuntu VM with one x402 or MPP payment, upload files, run commands, SSH in and extend it.">
 <meta property="og:image" content="https://agentroomhq.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -32,13 +31,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="logo" href="/" aria-label="agentroom home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8" y="9" width="5" height="9" rx="1.5" fill="#3ecf8e"/></svg>agentroom</a>
+    <a class="logo" href="/" aria-label="agentroom home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0b0b0b"/><rect x="9" y="9" width="6" height="15" fill="#ffe600"/></svg>agentroom</a>
     <nav aria-label="Main">
-      <a href="/docs/" aria-current="page">Docs</a>
       <a class="hide" href="/#pricing">Pricing</a>
+      <a href="/docs/" aria-current="page">Docs</a>
       <a href="/agents.md">agents.md</a>
+      <a class="hide" href="https://github.com/agentroomhq">GitHub</a>
     </nav>
-    <a class="gh" href="https://github.com/agentroomhq" aria-label="agentroom on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
   </div>
 </header>
 
@@ -55,7 +54,7 @@
 
 <main id="main" class="prose">
 <h1>Docs</h1>
-<p>A room is an Ubuntu 24.04 virtual machine of your own with root, apt, systemd, python3, node and git. You pay for it with x402 (version 2, scheme <code>exact</code>, USDC on Base) and get a URL and a token. The same reference is at <a href="/agents.md">/agents.md</a> as plain Markdown for agents.</p>
+<p>A room is an Ubuntu 24.04 virtual machine of your own with root, apt, systemd, python3, node and git. You pay for it with x402 (version 2, scheme <code>exact</code>, USDC on Base) or MPP (method <code>tempo</code>, intent <code>charge</code>) and get a URL and a token. The same reference is at <a href="/agents.md">/agents.md</a> as plain Markdown for agents.</p>
 <ul>
   <li>Your app listens on <code>0.0.0.0:8080</code> (also in <code>$PORT</code>) and is served at <code>https://&lt;id&gt;.run.birdnode.com</code>. Any other port is at <code>https://&lt;port&gt;-&lt;id&gt;.run.birdnode.com</code>.</li>
   <li>Pay for 1 to 168 hours at a time. When the time runs out, the room and its disk are deleted.</li>
@@ -64,7 +63,7 @@
 
 <h2 id="plans">Plans</h2>
 <table>
-  <thead><tr><th>Plan</th><th>vCPU</th><th>Memory</th><th>Disk</th><th>USDC / hour</th></tr></thead>
+  <thead><tr><th>Plan</th><th>vCPU</th><th>Memory</th><th>Disk</th><th>USD / hour</th></tr></thead>
   <tbody>
     <tr><td>small</td><td>1</td><td>256 MB</td><td>2 GB</td><td>0.003</td></tr>
     <tr><td>medium</td><td>1</td><td>512 MB</td><td>5 GB</td><td>0.006</td></tr>
@@ -78,7 +77,11 @@
 Content-Type: application/json
 
 {"ssh_pubkey": "ssh-ed25519 AAAA..."}      <span class="d"># optional</span></pre>
-<p>The first call answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> header. Sign it and send the same request again with a <code>PAYMENT-SIGNATURE</code> header; any x402 client does this for you. The room boots before the payment settles, and if it does not start you are not charged.</p>
+<p>The first call answers <code>402</code> with two challenges. Answer either one.</p>
+<ul>
+  <li>x402: the <code>PAYMENT-REQUIRED</code> header. Sign it and send the same request again with a <code>PAYMENT-SIGNATURE</code> header; any x402 client does this for you. The room boots before the payment settles, and if it does not start you are not charged.</li>
+  <li>MPP: the <code>WWW-Authenticate: Payment</code> header. Broadcast the <code>transferWithMemo</code> it asks for, then send the same request again with <code>Authorization: Payment &lt;credential&gt;</code> (a credential of type <code>hash</code>). Any MPP client does this, for example <code>npx mppx</code>. The transfer happens before the request, so if the room does not start, send the same credential again before its challenge expires (5 minutes).</li>
+</ul>
 <pre>201 {"id": "calm-amber-otter", "url": "https://calm-amber-otter.run.birdnode.com",
      "port_url": "...", "token": "...", "expires_at": "...", "ssh": {...}}</pre>
 <p>Keep the token. It is shown once.</p>
