@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://agentroomhq.github.io/sitemap.xml
+Sitemap: https://spotflop.github.io/sitemap.xml

@@ -1,4 +1,4 @@
-# agentroomhq.github.io
+# spotflop.github.io
 
 The spotflop website. Plain static files in `site/`, deployed to GitHub Pages on every push to `main`.
 
