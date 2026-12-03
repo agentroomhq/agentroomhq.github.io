@@ -6,11 +6,12 @@
 <title>spotflop: Linux VMs in 2 seconds, from $0.003 an hour</title>
 <meta name="description" content="Ubuntu VMs with root and their own HTTPS domain name, set up in 2 seconds, from $0.003 an hour. No signup, no API key. Pay with x402 or MPP.">
 <link rel="canonical" href="https://agentroomhq.github.io/">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b0b0b">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="text/markdown" href="/agents.md" title="agents.md">
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.className='js'</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="spotflop">
 <meta property="og:url" content="https://agentroomhq.github.io/">
@@ -36,7 +37,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="logo" href="/" aria-label="spotflop home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0b0b0b"/><rect x="9" y="9" width="6" height="15" fill="#ffe600"/></svg>spotflop</a>
+    <a class="logo" href="/" aria-label="spotflop home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#ffe600"/><rect x="9" y="9" width="6" height="15" fill="#0b0b0b"/></svg>spotflop</a>
     <nav aria-label="Main">
       <a class="hide" href="#pricing">Pricing</a>
       <a href="/docs/">Docs</a>
@@ -49,84 +50,62 @@
 <main id="main">
 <div class="hero">
   <div class="wrap">
-    <h1><span>Linux VMs in 2 seconds.</span> <span>From <mark>$0.003</mark> an hour.</span></h1>
+    <h1><span><i>Linux VMs in 2 seconds,</i></span> <span><i>from <mark>$0.003</mark> an hour.</i></span></h1>
     <div class="cols">
       <div>
-        <ul class="facts">
-          <li>That is $0.072 a day, or $2.16 a month.</li>
-          <li>Every VM gets its own domain name with HTTPS.</li>
-          <li>No signup, no API key. Pay with x402 or MPP.</li>
-          <li>Root on Ubuntu 24.04, in a microVM of its own.</li>
+        <ul class="facts a" style="--d:350">
+          <li>Pay with x402 or MPP.</li>
+          <li>Set a domain name in seconds.</li>
         </ul>
-        <div class="ctas">
-          <a class="btn" href="/docs/">Read the docs</a>
-          <a class="btn plain" href="#pricing">Pricing</a>
-        </div>
-        <div class="ask">
-          <span>Or tell your agent</span>
-          <button class="copy" type="button" data-copy="prompt">Copy</button>
-          <code id="prompt">Read https://agentroomhq.github.io/agents.md and put this app online.</code>
+        <div class="ctas a" style="--d:450">
+          <a class="btn" href="/docs/">Read the docs<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
         </div>
       </div>
 
-      <div class="shot">
-        <p>CLI</p>
-<pre><span class="d">$</span> spotflop up ./app --hours 24
-<span class="d">Paying 0.072 USDC on eip155:8453 for 24 h of small
-Uploading 48 KB</span>
-id:  calm-amber-otter
-url: <span class="y">https://calm-amber-otter.run.birdnode.com</span></pre>
-        <p>API</p>
-<pre><span class="d">&gt;</span> POST /v1/rooms?plan=small&amp;hours=24
-<span class="d">&lt;</span> 402 <span class="d">price: 0.072, over x402 or MPP</span>
-<span class="d">&gt;</span> POST /v1/rooms?plan=small&amp;hours=24 <span class="d">+ payment</span>
-<span class="d">&lt;</span> 201 {"id": "calm-amber-otter",
-       "url": "<span class="y">https://calm-amber-otter.run.birdnode.com</span>",
-       "token": "..."}</pre>
+      <div class="a" style="--d:550">
+        <div class="shot glow">
+          <div class="tabs" role="tablist" aria-label="Ways to start a VM">
+            <button type="button" role="tab" id="t-cli" aria-controls="p-cli" aria-selected="true">CLI</button>
+            <button type="button" role="tab" id="t-api" aria-controls="p-api" aria-selected="false">API</button>
+          </div>
+<pre id="p-cli" role="tabpanel" aria-labelledby="t-cli"><span class="d">$</span> <span class="type">spotflop up ./app --hours 24</span>
+<span class="ln d" style="--i:0">Paying 0.072 USDC for 24 h</span>
+<span class="ln y" style="--i:1">https://calm-amber-otter.run.birdnode.com</span></pre>
+<pre id="p-api" role="tabpanel" aria-labelledby="t-api" hidden><span class="d">&gt;</span> <span class="type">POST /v1/rooms?plan=small&amp;hours=24</span>
+<span class="ln" style="--i:0"><span class="d">&lt;</span> 402 <span class="d">pay 0.072 over x402 or MPP</span></span>
+<span class="ln" style="--i:1"><span class="d">&lt;</span> 201 <span class="y">calm-amber-otter.run.birdnode.com</span></span></pre>
+        </div>
+        <div class="ask glow">
+          <span>Or tell your agent</span>
+          <button class="copy" type="button" aria-label="Copy the prompt"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="10" height="10"/><path d="M13 7V3H3v10h4"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg></button>
+          <code id="prompt"></code>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
 <section id="pricing">
-  <div class="wrap">
+  <div class="wrap rv">
     <h2>Pricing</h2>
-    <p class="sub">You pay for hours and nothing else. Buy 1 to 168 at a time and extend whenever you like.</p>
+    <p class="sub">You pay for hours and nothing else.</p>
     <table class="plans">
       <thead><tr><th>Plan</th><th class="num">Per hour</th><th class="num">Per day</th><th class="num">Per 30 days</th></tr></thead>
-      <tbody>
+      <tbody class="stag">
         <tr><td><b>small</b> <span>1 vCPU, 256 MB memory, 2 GB disk</span></td><td class="num"><mark>$0.003</mark></td><td class="num">$0.072</td><td class="num">$2.16</td></tr>
         <tr><td><b>medium</b> <span>1 vCPU, 512 MB memory, 5 GB disk</span></td><td class="num">$0.006</td><td class="num">$0.144</td><td class="num">$4.32</td></tr>
         <tr><td><b>large</b> <span>2 vCPU, 2 GB memory, 20 GB disk</span></td><td class="num">$0.02</td><td class="num">$0.48</td><td class="num">$14.40</td></tr>
       </tbody>
     </table>
-    <p class="note">Paid in dollar stablecoins, on Base over x402 or on Tempo over MPP. Deleting a VM early does not refund the unused hours.</p>
+    <p class="note">Buy 1 to 168 hours at a time and extend whenever you like. No refund for unused hours.</p>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
-    <h2>What you get</h2>
-    <dl class="spec">
-      <dt>Machine</dt>
-      <dd>A Firecracker microVM with its own kernel. Ubuntu 24.04 with root, systemd, apt, python3, node and git.</dd>
-      <dt>Domain name</dt>
-      <dd><code>https://&lt;id&gt;.run.birdnode.com</code> serves port 8080, and the certificate is already there. Any other port is at <code>https://&lt;port&gt;-&lt;id&gt;.run.birdnode.com</code>.</dd>
-      <dt>Payment</dt>
-      <dd>The first request returns 402 with the price. Pay it with any x402 or MPP client, send it again, and the VM boots. There is no account to make.</dd>
-      <dt>Access</dt>
-      <dd>Upload files and run commands over the API, or add an SSH key and log in as root.</dd>
-      <dt>Lifetime</dt>
-      <dd>Anyone can pay to extend a VM. When its time runs out, the VM and its disk are deleted.</dd>
-    </dl>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
+  <div class="wrap rv">
     <h2>The whole API</h2>
     <p class="sub">One token per VM, shown once when you create it.</p>
-    <ul class="api">
+    <ul class="api stag">
       <li><b>POST</b><code>/v1/rooms?plan=small&amp;hours=24</code><span>402, then 201 with id, url and token</span></li>
       <li><b>PUT</b><code>/v1/rooms/{id}/files?path=/app</code><span>upload a file or a tar archive</span></li>
       <li><b>GET</b><code>/v1/rooms/{id}/files?path=...</code><span>download a file</span></li>
@@ -151,7 +130,34 @@ url: <span class="y">https://calm-amber-otter.run.birdnode.com</span></pre>
   </div>
 </footer>
 <script>
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})}))
+const $$=(s,r=document)=>[...r.querySelectorAll(s)],$=(s,r=document)=>r.querySelector(s)
+const prompt=$('#prompt'),copy=$('.copy')
+prompt.textContent=`Read ${location.origin}/agents.md and put this app online.`
+copy.addEventListener('click',()=>navigator.clipboard.writeText(prompt.textContent).then(()=>{copy.classList.add('ok');setTimeout(()=>copy.classList.remove('ok'),1500)}))
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,panes=$$('.shot pre'),tabs=$$('.tabs button')
+let timer
+const play=p=>{
+  clearInterval(timer)
+  panes.forEach(q=>{$('.type',q).textContent=q.dataset.cmd;q.classList.remove('done')})
+  if(still)return p.classList.add('done')
+  const t=$('.type',p);let i=0
+  t.textContent=''
+  timer=setInterval(()=>{t.textContent=p.dataset.cmd.slice(0,++i);if(i>=p.dataset.cmd.length){clearInterval(timer);p.classList.add('done')}},32)
+}
+panes.forEach(p=>p.dataset.cmd=$('.type',p).textContent)
+$('.type',panes[0]).textContent=''
+setTimeout(()=>play(panes[0]),still?0:900)
+tabs.forEach((b,n)=>b.addEventListener('click',()=>{
+  tabs.forEach((c,m)=>{c.setAttribute('aria-selected',m==n);panes[m].hidden=m!=n})
+  $('.tabs').classList.toggle('b',n==1)
+  play(panes[n])
+}))
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15})
+$$('.rv,.stag').forEach(e=>io.observe(e))
+$$('.stag').forEach(e=>[...e.children].forEach((c,i)=>c.style.setProperty('--i',i)))
+$$('.glow').forEach(e=>e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect();e.style.setProperty('--x',v.clientX-r.left+'px');e.style.setProperty('--y',v.clientY-r.top+'px')}))
 </script>
 </body>
 </html>
