@@ -50,7 +50,7 @@
 <main id="main">
 <div class="hero">
   <div class="wrap">
-    <h1><span><i>Linux VMs in 2 seconds,</i></span> <span><i>from <mark>$0.003</mark> an hour.</i></span></h1>
+    <h1><span><i>Linux VMs for <mark>$0.003</mark> an hour.</i></span> <span><i>Ready in 2 seconds.</i></span></h1>
     <div class="cols">
       <div>
         <ul class="facts a" style="--d:350">
@@ -71,7 +71,7 @@
 <pre id="p-cli" role="tabpanel" aria-labelledby="t-cli"><span class="d">$</span> <span class="type">spotflop up ./app --hours 24</span>
 <span class="ln d" style="--i:0">Paying 0.072 USDC for 24 h</span>
 <span class="ln y" style="--i:1">https://calm-amber-otter.run.birdnode.com</span></pre>
-<pre id="p-api" role="tabpanel" aria-labelledby="t-api" hidden><span class="d">&gt;</span> <span class="type">POST /v1/rooms?plan=small&amp;hours=24</span>
+<pre id="p-api" role="tabpanel" aria-labelledby="t-api" hidden><span class="d">&gt;</span> <span class="type">POST /v1/vms?plan=small&amp;hours=24</span>
 <span class="ln" style="--i:0"><span class="d">&lt;</span> 402 <span class="d">pay 0.072 over x402 or MPP</span></span>
 <span class="ln" style="--i:1"><span class="d">&lt;</span> 201 <span class="y">calm-amber-otter.run.birdnode.com</span></span></pre>
         </div>
@@ -106,15 +106,15 @@
     <h2>The whole API</h2>
     <p class="sub">One token per VM, shown once when you create it.</p>
     <ul class="api stag">
-      <li><b>POST</b><code>/v1/rooms?plan=small&amp;hours=24</code><span>402, then 201 with id, url and token</span></li>
-      <li><b>PUT</b><code>/v1/rooms/{id}/files?path=/app</code><span>upload a file or a tar archive</span></li>
-      <li><b>GET</b><code>/v1/rooms/{id}/files?path=...</code><span>download a file</span></li>
-      <li><b>POST</b><code>/v1/rooms/{id}/exec</code><span>run a command as root</span></li>
-      <li><b>POST</b><code>/v1/rooms/{id}/restart</code><span>rerun /app/start.sh</span></li>
-      <li><b>GET</b><code>/v1/rooms/{id}</code><span>state, expiry, open ports</span></li>
-      <li><b>PATCH</b><code>/v1/rooms/{id}</code><span>change which port the URL serves</span></li>
-      <li><b>POST</b><code>/v1/rooms/{id}/extend?hours=24</code><span>pay for more time</span></li>
-      <li><b>DELETE</b><code>/v1/rooms/{id}</code><span>delete it now</span></li>
+      <li><b>POST</b><code>/v1/vms?plan=small&amp;hours=24</code><span>402, then 201 with id, url and token</span></li>
+      <li><b>PUT</b><code>/v1/vms/{id}/files?path=/app</code><span>upload a file or a tar archive</span></li>
+      <li><b>GET</b><code>/v1/vms/{id}/files?path=...</code><span>download a file</span></li>
+      <li><b>POST</b><code>/v1/vms/{id}/exec</code><span>run a command as root</span></li>
+      <li><b>POST</b><code>/v1/vms/{id}/restart-app</code><span>rerun /app/start.sh</span></li>
+      <li><b>GET</b><code>/v1/vms/{id}</code><span>state, expiry, open ports</span></li>
+      <li><b>PATCH</b><code>/v1/vms/{id}</code><span>change which port the URL serves</span></li>
+      <li><b>POST</b><code>/v1/vms/{id}/extend?hours=24</code><span>pay for more time</span></li>
+      <li><b>DELETE</b><code>/v1/vms/{id}</code><span>delete it now</span></li>
     </ul>
   </div>
 </section>

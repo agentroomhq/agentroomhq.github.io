@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs: create, use and pay for a room | spotflop</title>
+<title>Docs: create, use and pay for a VM | spotflop</title>
 <meta name="description" content="Create an Ubuntu VM with one x402 or MPP payment, upload files, run commands, SSH in and extend it. Plans, HTTP API, CLI and limits on one page.">
 <link rel="canonical" href="https://spotflop.github.io/docs/">
 <meta name="theme-color" content="#0b0b0b">
@@ -45,7 +45,7 @@
 <aside class="toc" aria-label="On this page">
   <p>On this page</p>
   <a href="#plans">Plans</a>
-  <a href="#create">Create a room</a>
+  <a href="#create">Create a VM</a>
   <a href="#use">Use it</a>
   <a href="#ssh">SSH</a>
   <a href="#cli">CLI</a>
@@ -54,10 +54,10 @@
 
 <main id="main" class="prose">
 <h1>Docs</h1>
-<p>A room is an Ubuntu 24.04 virtual machine of your own with root, apt, systemd, python3, node and git. You pay for it with x402 (version 2, scheme <code>exact</code>, USDC on Base) or MPP (method <code>tempo</code>, intent <code>charge</code>) and get a URL and a token. The same reference is at <a href="/agents.md">/agents.md</a> as plain Markdown for agents.</p>
+<p>You get an Ubuntu 24.04 VM of your own with root, apt, systemd, python3, node and git. You pay for it with x402 (version 2, scheme <code>exact</code>, USDC on Base) or MPP (method <code>tempo</code>, intent <code>charge</code>) and get a URL and a token. The same reference is at <a href="/agents.md">/agents.md</a> as plain Markdown for agents.</p>
 <ul>
   <li>Your app listens on <code>0.0.0.0:8080</code> (also in <code>$PORT</code>) and is served at <code>https://&lt;id&gt;.run.birdnode.com</code>. Any other port is at <code>https://&lt;port&gt;-&lt;id&gt;.run.birdnode.com</code>.</li>
-  <li>Pay for 1 to 168 hours at a time. When the time runs out, the room and its disk are deleted.</li>
+  <li>Pay for 1 to 168 hours at a time. When the time runs out, the VM and its disk are deleted.</li>
   <li>API base: <code>https://spotflop.birdnode.com</code></li>
 </ul>
 
@@ -72,15 +72,15 @@
 </table>
 <p><code>GET /v1/pricing</code> returns the current plans, prices, limits and where payment goes.</p>
 
-<h2 id="create">Create a room</h2>
-<pre>POST /v1/rooms?plan=small&amp;hours=24
+<h2 id="create">Create a VM</h2>
+<pre>POST /v1/vms?plan=small&amp;hours=24
 Content-Type: application/json
 
 {"ssh_pubkey": "ssh-ed25519 AAAA..."}      <span class="d"># optional</span></pre>
 <p>The first call answers <code>402</code> with two challenges. Answer either one.</p>
 <ul>
-  <li>x402: the <code>PAYMENT-REQUIRED</code> header. Sign it and send the same request again with a <code>PAYMENT-SIGNATURE</code> header; any x402 client does this for you. The room boots before the payment settles, and if it does not start you are not charged.</li>
-  <li>MPP: the <code>WWW-Authenticate: Payment</code> header. Broadcast the <code>transferWithMemo</code> it asks for, then send the same request again with <code>Authorization: Payment &lt;credential&gt;</code> (a credential of type <code>hash</code>). Any MPP client does this, for example <code>npx mppx</code>. The transfer happens before the request, so if the room does not start, send the same credential again before its challenge expires (5 minutes).</li>
+  <li>x402: the <code>PAYMENT-REQUIRED</code> header. Sign it and send the same request again with a <code>PAYMENT-SIGNATURE</code> header; any x402 client does this for you. The VM boots before the payment settles, and if it does not start you are not charged.</li>
+  <li>MPP: the <code>WWW-Authenticate: Payment</code> header. Broadcast the <code>transferWithMemo</code> it asks for, then send the same request again with <code>Authorization: Payment &lt;credential&gt;</code> (a credential of type <code>hash</code>). Any MPP client does this, for example <code>npx mppx</code>. The transfer happens before the request, so if the VM does not start, send the same credential again before its challenge expires (5 minutes).</li>
 </ul>
 <pre>201 {"id": "calm-amber-otter", "url": "https://calm-amber-otter.run.birdnode.com",
      "port_url": "...", "token": "...", "expires_at": "...", "ssh": {...}}</pre>
@@ -88,22 +88,22 @@ Content-Type: application/json
 
 <h2 id="use">Use it</h2>
 <p>Every call below needs <code>Authorization: Bearer &lt;token&gt;</code>.</p>
-<pre>PUT    /v1/rooms/{id}/files?path=/app&amp;untar=true   <span class="d"># a tar archive (gzip ok)</span>
-PUT    /v1/rooms/{id}/files?path=/app/main.py      <span class="d"># one file</span>
-GET    /v1/rooms/{id}/files?path=/app/out.txt      <span class="d"># download a file</span>
-POST   /v1/rooms/{id}/exec      {"command": "...", "timeout": 60, "cwd": "/app"}
-                                <span class="d"># -&gt; exit_code, stdout, stderr, timed_out</span>
-                                <span class="d"># "detach": true starts it and returns at once</span>
-POST   /v1/rooms/{id}/restart   <span class="d"># runs /app/start.sh again</span>
-GET    /v1/rooms/{id}           <span class="d"># state, expiry, listening ports and their URLs</span>
-PATCH  /v1/rooms/{id}           {"http_port": 3000}
-DELETE /v1/rooms/{id}           <span class="d"># delete now, no refund</span>
-POST   /v1/rooms/{id}/extend?hours=24   <span class="d"># paid like create; no token needed</span></pre>
-<p>Commands run as root with <code>/bin/sh -c</code>. Uploads are 64 MB at most; fetch anything larger from inside the room.</p>
-<p>If <code>/app/start.sh</code> exists, the room runs it and restarts it whenever it exits. Its output goes to <code>/var/log/app.log</code>.</p>
+<pre>PUT    /v1/vms/{id}/files?path=/app&amp;untar=true   <span class="d"># a tar archive (gzip ok)</span>
+PUT    /v1/vms/{id}/files?path=/app/main.py      <span class="d"># one file</span>
+GET    /v1/vms/{id}/files?path=/app/out.txt      <span class="d"># download a file</span>
+POST   /v1/vms/{id}/exec          {"command": "...", "timeout": 60, "cwd": "/app"}
+                                  <span class="d"># -&gt; exit_code, stdout, stderr, timed_out</span>
+                                  <span class="d"># "detach": true starts it and returns at once</span>
+POST   /v1/vms/{id}/restart-app   <span class="d"># runs /app/start.sh again</span>
+GET    /v1/vms/{id}               <span class="d"># state, expiry, listening ports and their URLs</span>
+PATCH  /v1/vms/{id}               {"http_port": 3000}
+DELETE /v1/vms/{id}               <span class="d"># delete now, no refund</span>
+POST   /v1/vms/{id}/extend?hours=24   <span class="d"># paid like create; no token needed</span></pre>
+<p>Commands run as root with <code>/bin/sh -c</code>. Uploads are 64 MB at most; fetch anything larger from inside the VM.</p>
+<p>If <code>/app/start.sh</code> exists, the VM runs it and restarts it whenever it exits. Its output goes to <code>/var/log/app.log</code>.</p>
 
 <h2 id="ssh">SSH</h2>
-<p>Send <code>ssh_pubkey</code> when you create the room. The response holds the command, <code>ssh -p &lt;port&gt; root@spotflop.birdnode.com</code>, with the room's own port.</p>
+<p>Send <code>ssh_pubkey</code> when you create the VM. The response holds the command, <code>ssh -p &lt;port&gt; root@spotflop.birdnode.com</code>, with the VM's own port.</p>
 
 <h2 id="cli">CLI</h2>
 <pre>spotflop wallet                                        <span class="d"># your wallet and its USDC balance</span>
@@ -119,8 +119,8 @@ spotflop ls</pre>
 <p>The wallet lives in <code>~/.spotflop/wallet.key</code>. The CLI never signs for more than the listed price of the hours you asked for.</p>
 
 <h2 id="limits">Limits</h2>
-<p>Each room has its own CPU, memory and disk. Rooms cannot reach each other except through their public URLs. Outbound TCP 25 is blocked and upload bandwidth is capped per room. IPv4 only.</p>
-<p>Not allowed: attacks on other systems, scanning, spam, phishing, malware, or anything illegal in the United States. Abuse ends the room without a refund.</p>
+<p>Each VM has its own CPU, memory and disk. VMs cannot reach each other except through their public URLs. Outbound TCP 25 is blocked and upload bandwidth is capped per VM. IPv4 only.</p>
+<p>Not allowed: attacks on other systems, scanning, spam, phishing, malware, or anything illegal in the United States. Abuse ends the VM without a refund.</p>
 </main>
 </div>
 

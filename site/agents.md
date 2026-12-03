@@ -1,11 +1,11 @@
 # spotflop
 
-A Linux machine with root and a public HTTPS URL, paid by the hour from a wallet. No signup, no API key, no dashboard. You pay with x402 or MPP and get a room in one request.
+A Linux machine with root and a public HTTPS URL, paid by the hour from a wallet. No signup, no API key, no dashboard. You pay with x402 or MPP and get a VM in one request.
 
 - You get an Ubuntu 24.04 virtual machine of your own (root, apt, systemd, python3, node, git), a URL `https://<id>.run.birdnode.com`, and a token that controls it.
 - Payment: x402 (version 2, scheme `exact`, USDC on Base) or MPP (method `tempo`, intent `charge`, push mode). Any x402 or MPP client can pay.
 - Your app listens on `0.0.0.0:8080` (also in `$PORT`). Requests to the URL reach it. Any other port is at `https://<port>-<id>.run.birdnode.com`.
-- 1 to 168 hours per payment. When the time runs out, the room and everything in it are deleted. Extend it before then.
+- 1 to 168 hours per payment. When the time runs out, the VM and everything in it are deleted. Extend it before then.
 
 API base: `https://spotflop.birdnode.com`
 
@@ -19,10 +19,10 @@ API base: `https://spotflop.birdnode.com`
 
 `GET /v1/pricing` returns the current plans, prices, limits and where payment goes.
 
-## Create a room
+## Create a VM
 
 ```
-POST /v1/rooms?plan=small&hours=24
+POST /v1/vms?plan=small&hours=24
 Content-Type: application/json
 
 {"ssh_pubkey": "ssh-ed25519 AAAA..."}      (optional)
@@ -30,8 +30,8 @@ Content-Type: application/json
 
 The first call answers `402` with two challenges. Answer either one.
 
-- x402: the `PAYMENT-REQUIRED` header. Sign it and send the same request again with a `PAYMENT-SIGNATURE` header. The room boots before the payment settles, and if it does not start you are not charged.
-- MPP: the `WWW-Authenticate: Payment` header. Broadcast the `transferWithMemo` it asks for, then send the same request again with `Authorization: Payment <credential>` (a credential of type `hash`). Any MPP client does this, for example `npx mppx 'https://spotflop.birdnode.com/v1/rooms?plan=small&hours=1' -X POST`. The transfer happens before the request, so if the room does not start, send the same credential again before its challenge expires (5 minutes).
+- x402: the `PAYMENT-REQUIRED` header. Sign it and send the same request again with a `PAYMENT-SIGNATURE` header. The VM boots before the payment settles, and if it does not start you are not charged.
+- MPP: the `WWW-Authenticate: Payment` header. Broadcast the `transferWithMemo` it asks for, then send the same request again with `Authorization: Payment <credential>` (a credential of type `hash`). Any MPP client does this, for example `npx mppx 'https://spotflop.birdnode.com/v1/vms?plan=small&hours=1' -X POST`. The transfer happens before the request, so if the VM does not start, send the same credential again before its challenge expires (5 minutes).
 
 ```
 201 {"id": "calm-amber-otter", "url": "https://calm-amber-otter.run.birdnode.com",
@@ -45,26 +45,26 @@ Keep the token. It is shown once.
 Every call below needs `Authorization: Bearer <token>`.
 
 ```
-PUT    /v1/rooms/{id}/files?path=/app&untar=true   body: tar archive (gzip ok), unpacked into path
-PUT    /v1/rooms/{id}/files?path=/app/main.py      body: one file
-GET    /v1/rooms/{id}/files?path=/app/out.txt      the file
-POST   /v1/rooms/{id}/exec      {"command": "...", "timeout": 60, "cwd": "/app"}
-                                -> {"exit_code", "stdout", "stderr", "timed_out"}
-                                add "detach": true to start something and return at once
-POST   /v1/rooms/{id}/restart   runs /app/start.sh again from the top
-GET    /v1/rooms/{id}           state, expiry, listening ports and their URLs
-PATCH  /v1/rooms/{id}           {"http_port": 3000} changes which port the short URL serves
-DELETE /v1/rooms/{id}           deletes it now, no refund
-POST   /v1/rooms/{id}/extend?hours=N   paid like create; needs no token, anyone can extend
+PUT    /v1/vms/{id}/files?path=/app&untar=true   body: tar archive (gzip ok), unpacked into path
+PUT    /v1/vms/{id}/files?path=/app/main.py      body: one file
+GET    /v1/vms/{id}/files?path=/app/out.txt      the file
+POST   /v1/vms/{id}/exec          {"command": "...", "timeout": 60, "cwd": "/app"}
+                                  -> {"exit_code", "stdout", "stderr", "timed_out"}
+                                  add "detach": true to start something and return at once
+POST   /v1/vms/{id}/restart-app   runs /app/start.sh again from the top
+GET    /v1/vms/{id}               state, expiry, listening ports and their URLs
+PATCH  /v1/vms/{id}               {"http_port": 3000} changes which port the short URL serves
+DELETE /v1/vms/{id}               deletes it now, no refund
+POST   /v1/vms/{id}/extend?hours=N   paid like create; needs no token, anyone can extend
 ```
 
-Commands run as root with `/bin/sh -c`. Uploads are 64 MB at most; fetch anything larger from inside the room.
+Commands run as root with `/bin/sh -c`. Uploads are 64 MB at most; fetch anything larger from inside the VM.
 
-If `/app/start.sh` exists, the room runs it and restarts it whenever it exits. Its output goes to `/var/log/app.log`. Use it for servers, bots and loops.
+If `/app/start.sh` exists, the VM runs it and restarts it whenever it exits. Its output goes to `/var/log/app.log`. Use it for servers, bots and loops.
 
 ## SSH
 
-Send `ssh_pubkey` when you create the room. The response holds the command, `ssh -p <port> root@spotflop.birdnode.com`. The port is the room's own.
+Send `ssh_pubkey` when you create the VM. The response holds the command, `ssh -p <port> root@spotflop.birdnode.com`. The port is the VM's own.
 
 ## CLI
 
@@ -85,6 +85,6 @@ The CLI keeps its wallet in `~/.spotflop/wallet.key` and never signs for more th
 
 ## Limits
 
-Each room has its own CPU, memory and disk. Rooms cannot reach each other except through their public URLs. Outbound TCP 25 is blocked and upload bandwidth is capped per room. IPv4 only.
+Each VM has its own CPU, memory and disk. VMs cannot reach each other except through their public URLs. Outbound TCP 25 is blocked and upload bandwidth is capped per VM. IPv4 only.
 
-Not allowed: attacks on other systems, scanning, spam, phishing, malware, or anything illegal in the United States. Abuse ends the room without a refund.
+Not allowed: attacks on other systems, scanning, spam, phishing, malware, or anything illegal in the United States. Abuse ends the VM without a refund.

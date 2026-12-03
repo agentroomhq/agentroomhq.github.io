@@ -1,6 +1,3 @@
 # spotflop.github.io
 
-The spotflop website. Plain static files in `site/`, deployed to GitHub Pages on every push to `main`.
-
-- `site/index.html` home, `site/docs/index.html` docs, `site/agents.md` the agent reference
-- `site/agents.md` and `site/docs/index.html` say the same thing; change both together
+Published from `site/` in the private spotflop/spotflop repo on every push to its main branch. Edit it there; changes made here are overwritten.
