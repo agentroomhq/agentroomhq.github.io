@@ -85,6 +85,6 @@ The CLI keeps its wallet in `~/.spotflop/wallet.key` and never signs for more th
 
 ## Limits
 
-Each VM has its own CPU, memory and disk. VMs cannot reach each other except through their public URLs. Outbound TCP 25 is blocked and upload bandwidth is capped per VM. IPv4 only.
+Each VM has its own CPU, memory and disk. VMs cannot reach each other except through their public URLs. Outbound mail (TCP 25, 465, 587 and 2525) is blocked and upload bandwidth is capped per VM. IPv4 only.
 
 Not allowed: attacks on other systems, scanning, spam, phishing, malware, or anything illegal in the United States. Abuse ends the VM without a refund.
