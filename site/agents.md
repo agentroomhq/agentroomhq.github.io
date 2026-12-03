@@ -58,6 +58,17 @@ DELETE /v1/vms/{id}               deletes it now, no refund
 POST   /v1/vms/{id}/extend?hours=N   paid like create; needs no token, anyone can extend
 ```
 
+## Prepaid credit
+
+When `GET /v1/pricing` lists `credit`, one payment can buy a balance that later VMs and extensions are paid from, so a card pays its fixed fee once. Cards pay Stripe's fee out of the credit, about 2.9% + $0.30 (the exact fee is shown after), and Stripe's minimum charge is $0.50, so the smallest card top-up is $0.50 for about $0.19 of credit. Crypto top-ups are credited in full.
+
+```
+POST /v1/credit?usd=10     paid like create -> {"token": "cr_...", "paid_usd", "fee_usd", "credited_usd", "balance_usd", "payment"}
+GET  /v1/credit            -> {"balance_usd", "paid_usd", "fee_usd", "credited_usd"}
+```
+
+Keep the `cr_` token. It is shown once and it is the only thing that holds the balance; there is no account. Send it as `Spotflop-Credit: <token>`: on `GET /v1/credit` to read the balance, on `POST /v1/credit` to add to it, and on create or extend, with no payment, to pay from it. A balance that is too small gets the usual `402` with the balance in `error`. Anyone may add to a credit, and it holds at most the `max_balance_usd` in pricing. If a card was charged but Stripe has not reported its fee within 10 seconds, the answer is `503`: send the same credential again before its challenge expires to finish. It is not charged or credited twice. If a VM paid from credit does not start, the credit gets the amount back.
+
 Commands run as root with `/bin/sh -c`. Uploads are 64 MB at most; fetch anything larger from inside the VM.
 
 If `/app/start.sh` exists, the VM runs it and restarts it whenever it exits. Its output goes to `/var/log/app.log`. Use it for servers, bots and loops.

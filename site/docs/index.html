@@ -47,6 +47,7 @@
   <a href="#plans">Plans</a>
   <a href="#create">Create a VM</a>
   <a href="#use">Use it</a>
+  <a href="#credit">Credit</a>
   <a href="#ssh">SSH</a>
   <a href="#cli">CLI</a>
   <a href="#limits">Limits</a>
@@ -101,6 +102,12 @@ DELETE /v1/vms/{id}               <span class="d"># delete now, no refund</span>
 POST   /v1/vms/{id}/extend?hours=24   <span class="d"># paid like create; no token needed</span></pre>
 <p>Commands run as root with <code>/bin/sh -c</code>. Uploads are 64 MB at most; fetch anything larger from inside the VM.</p>
 <p>If <code>/app/start.sh</code> exists, the VM runs it and restarts it whenever it exits. Its output goes to <code>/var/log/app.log</code>.</p>
+
+<h2 id="credit">Prepaid credit</h2>
+<p>When <code>GET /v1/pricing</code> lists <code>credit</code>, one payment can buy a balance that later VMs and extensions are paid from, so a card pays its fixed fee once. Cards pay Stripe's fee out of the credit, about 2.9% + $0.30 (the exact fee is shown after), and Stripe's minimum charge is $0.50, so the smallest card top-up is $0.50 for about $0.19 of credit. Crypto top-ups are credited in full.</p>
+<pre>POST /v1/credit?usd=10     <span class="d"># paid like create -&gt; token (cr_...), paid_usd, fee_usd, credited_usd, balance_usd</span>
+GET  /v1/credit            <span class="d"># -&gt; balance_usd, paid_usd, fee_usd, credited_usd</span></pre>
+<p>Keep the <code>cr_</code> token. It is shown once and it is the only thing that holds the balance; there is no account. Send it as <code>Spotflop-Credit: &lt;token&gt;</code>: on <code>GET /v1/credit</code> to read the balance, on <code>POST /v1/credit</code> to add to it, and on create or extend, with no payment, to pay from it. A balance that is too small gets the usual <code>402</code> with the balance in <code>error</code>. Anyone may add to a credit, and it holds at most the <code>max_balance_usd</code> in pricing. If a card was charged but Stripe has not reported its fee within 10 seconds, the answer is <code>503</code>: send the same credential again before its challenge expires to finish. It is not charged or credited twice. If a VM paid from credit does not start, the credit gets the amount back.</p>
 
 <h2 id="ssh">SSH</h2>
 <p>Send <code>ssh_pubkey</code> when you create the VM. The response holds the command, <code>ssh -p &lt;port&gt; root@spotflop.birdnode.com</code>, with the VM's own port.</p>
