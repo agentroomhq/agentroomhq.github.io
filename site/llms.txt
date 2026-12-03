@@ -1,4 +1,4 @@
-# agentroom
+# spotflop
 
 > Ubuntu VMs with root and their own HTTPS domain name, set up in 2 seconds, from $0.003 an hour. An AI agent rents one by the hour and pays over x402 or MPP. No signup, no API key.
 

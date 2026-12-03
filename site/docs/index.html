@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Docs: create, use and pay for a room | agentroom</title>
+<title>Docs: create, use and pay for a room | spotflop</title>
 <meta name="description" content="Create an Ubuntu VM with one x402 or MPP payment, upload files, run commands, SSH in and extend it. Plans, HTTP API, CLI and limits on one page.">
 <link rel="canonical" href="https://agentroomhq.github.io/docs/">
 <meta name="theme-color" content="#ffffff">
@@ -12,9 +12,9 @@
 <link rel="alternate" type="text/markdown" href="/agents.md" title="agents.md">
 <link rel="stylesheet" href="/style.css">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="agentroom">
+<meta property="og:site_name" content="spotflop">
 <meta property="og:url" content="https://agentroomhq.github.io/docs/">
-<meta property="og:title" content="agentroom docs">
+<meta property="og:title" content="spotflop docs">
 <meta property="og:description" content="Create an Ubuntu VM with one x402 or MPP payment, upload files, run commands, SSH in and extend it.">
 <meta property="og:image" content="https://agentroomhq.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"TechArticle","headline":"agentroom docs","url":"https://agentroomhq.github.io/docs/","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"agentroom","url":"https://agentroomhq.github.io/"}},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"agentroom","item":"https://agentroomhq.github.io/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://agentroomhq.github.io/docs/"}]}
+{"@type":"TechArticle","headline":"spotflop docs","url":"https://agentroomhq.github.io/docs/","dateModified":"2026-12-02","publisher":{"@type":"Organization","name":"spotflop","url":"https://agentroomhq.github.io/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"spotflop","item":"https://agentroomhq.github.io/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://agentroomhq.github.io/docs/"}]}
 ]}
 </script>
 </head>
@@ -31,7 +31,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap">
-    <a class="logo" href="/" aria-label="agentroom home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0b0b0b"/><rect x="9" y="9" width="6" height="15" fill="#ffe600"/></svg>agentroom</a>
+    <a class="logo" href="/" aria-label="spotflop home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0b0b0b"/><rect x="9" y="9" width="6" height="15" fill="#ffe600"/></svg>spotflop</a>
     <nav aria-label="Main">
       <a class="hide" href="/#pricing">Pricing</a>
       <a href="/docs/" aria-current="page">Docs</a>
@@ -58,7 +58,7 @@
 <ul>
   <li>Your app listens on <code>0.0.0.0:8080</code> (also in <code>$PORT</code>) and is served at <code>https://&lt;id&gt;.run.birdnode.com</code>. Any other port is at <code>https://&lt;port&gt;-&lt;id&gt;.run.birdnode.com</code>.</li>
   <li>Pay for 1 to 168 hours at a time. When the time runs out, the room and its disk are deleted.</li>
-  <li>API base: <code>https://agentroom.birdnode.com</code></li>
+  <li>API base: <code>https://spotflop.birdnode.com</code></li>
 </ul>
 
 <h2 id="plans">Plans</h2>
@@ -103,20 +103,20 @@ POST   /v1/rooms/{id}/extend?hours=24   <span class="d"># paid like create; no t
 <p>If <code>/app/start.sh</code> exists, the room runs it and restarts it whenever it exits. Its output goes to <code>/var/log/app.log</code>.</p>
 
 <h2 id="ssh">SSH</h2>
-<p>Send <code>ssh_pubkey</code> when you create the room. The response holds the command, <code>ssh -p &lt;port&gt; root@agentroom.birdnode.com</code>, with the room's own port.</p>
+<p>Send <code>ssh_pubkey</code> when you create the room. The response holds the command, <code>ssh -p &lt;port&gt; root@spotflop.birdnode.com</code>, with the room's own port.</p>
 
 <h2 id="cli">CLI</h2>
-<pre>agentroom wallet                                        <span class="d"># your wallet and its USDC balance</span>
-agentroom up ./app --hours 24 --start 'node server.js'  <span class="d"># pay, upload, print the URL</span>
-agentroom up ./app --hours 24 --plan large --ssh-key ~/.ssh/id_ed25519.pub
-agentroom deploy &lt;id&gt; ./app                             <span class="d"># upload again and restart</span>
-agentroom exec &lt;id&gt; -- python3 -V
-agentroom logs &lt;id&gt;
-agentroom status &lt;id&gt;
-agentroom extend &lt;id&gt; --hours 24
-agentroom rm &lt;id&gt;
-agentroom ls</pre>
-<p>The wallet lives in <code>~/.agentroom/wallet.key</code>. The CLI never signs for more than the listed price of the hours you asked for.</p>
+<pre>spotflop wallet                                        <span class="d"># your wallet and its USDC balance</span>
+spotflop up ./app --hours 24 --start 'node server.js'  <span class="d"># pay, upload, print the URL</span>
+spotflop up ./app --hours 24 --plan large --ssh-key ~/.ssh/id_ed25519.pub
+spotflop deploy &lt;id&gt; ./app                             <span class="d"># upload again and restart</span>
+spotflop exec &lt;id&gt; -- python3 -V
+spotflop logs &lt;id&gt;
+spotflop status &lt;id&gt;
+spotflop extend &lt;id&gt; --hours 24
+spotflop rm &lt;id&gt;
+spotflop ls</pre>
+<p>The wallet lives in <code>~/.spotflop/wallet.key</code>. The CLI never signs for more than the listed price of the hours you asked for.</p>
 
 <h2 id="limits">Limits</h2>
 <p>Each room has its own CPU, memory and disk. Rooms cannot reach each other except through their public URLs. Outbound TCP 25 is blocked and upload bandwidth is capped per room. IPv4 only.</p>
@@ -126,7 +126,7 @@ agentroom ls</pre>
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="/">agentroom</a>
+    <a class="logo" href="/">spotflop</a>
     <a href="/docs/">Docs</a>
     <a href="/agents.md">agents.md</a>
     <a href="/llms.txt">llms.txt</a>
